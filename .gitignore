@@ -1,0 +1,10 @@
+# Fichiers de configuration sensibles
+config.php
+initial_passwords_etudiants.txt
+
+# Fichiers de session
+*.session
+
+# Logs ou BDD locale
+*.log
+*.sqlite

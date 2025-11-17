@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire de Feedback sur les Modules</title>
+    <style>
+        /* Styles CSS omis pour la concision - Le style est fonctionnel */
+        body { font-family: 'Arial', sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+        h1 { color: #007bff; text-align: center; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-bottom: 30px; }
+        label { display: block; margin-top: 20px; margin-bottom: 8px; font-weight: bold; color: #555; }
+        input[type="email"], input[type="date"], input[type="number"], select, textarea, input[type="text"] { width: 100%; padding: 10px 15px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+        textarea { resize: vertical; min-height: 100px; }
+        .rating-group { margin-bottom: 25px; padding: 15px; border: 1px solid #eee; border-radius: 6px; background-color: #fafafa; }
+        .rating { display: inline-block; font-size: 0; }
+        .rating label { font-size: 28px; color: #ccc; margin: 0; padding: 5px; cursor: pointer; transition: color 0.2s; float: right; }
+        .rating label:before { content: '★'; }
+        .rating input { display: none; }
+        .rating label:hover, .rating label:hover ~ label { color: gold; }
+        .rating input:checked ~ label { color: gold; }
+        .required-text { color: red; font-weight: normal; }
+        button[type="submit"] { display: block; width: 100%; padding: 15px; margin-top: 30px; background-color: #28a745; color: white; border: none; border-radius: 6px; font-size: 18px; cursor: pointer; transition: background-color 0.3s; }
+        button[type="submit"]:hover { background-color: #218838; }
+        #response-message { margin-top: 20px; padding: 15px; border-radius: 6px; text-align: center; font-weight: bold; display: none; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Feedback sur les Modules de Formation</h1>
+
+        <form id="feedback-form" action="traitement.php" method="POST">
+
+            <section class="name-section">
+                <label for="nom_prenom_saisie">Nom et Prénom <span class="required-text">*</span></label>
+                <input type="text" id="nom_prenom_saisie" name="nom_prenom_saisie" required 
+                       placeholder="Entrez votre nom et prénom.">
+            </section>
+
+            <section class="email-section">
+                <label for="etudiant_email">Votre Adresse E-mail <span class="required-text">*</span></label>
+                <input type="email" id="etudiant_email" name="etudiant_email" required 
+                       placeholder="Veuillez utiliser l'email enregistré dans la base de données.">
+            </section>
+
+            <section class="date-section">
+                <label for="date_seance">Date de la Séance <span class="required-text">*</span></label>
+                <input type="date" id="date_seance" name="date_seance" required>
+                <small style="color: #dc3545;">⚠ La soumission doit impérativement avoir lieu avant minuit le jour du cours.</small>
+            </section>
+            
+            <section class="classe-section">
+                <label for="class_id">Votre Classe <span class="required-text">*</span></label>
+                <select id="class_id" name="class_id" required>
+                    <option value="">-- Sélectionnez votre classe --</option>
+                </select>
+            </section>
+            
+            <section class="module-section">
+                <label for="module_nom">Module Concerné <span class="required-text">*</span></label>
+                <select id="module_nom" name="module_nom" required disabled>
+                    <option value="">-- Sélectionnez d'abord votre classe --</option>
+                </select>
+            </section>
+            
+            <section class="heures-section">
+                <label for="nombre_heures">Nombre d'heures de la séance <span class="required-text">*</span></label>
+                <input type="number" id="nombre_heures" name="nombre_heures" required min="1" max="8" value="4"
+                       placeholder="Entrez le nombre d'heures (ex: 4 ou 7)">
+            </section>
+
+
+            <div class="rating-group"><label>1. Clarté du formateur <span class="required-text">*</span></label><div class="rating">
+                <input type="radio" id="clarite-5" name="clarite" value="5" required /><label for="clarite-5" title="Excellent (5/5)"></label>
+                <input type="radio" id="clarite-4" name="clarite" value="4" /><label for="clarite-4" title="Très bien (4/5)"></label>
+                <input type="radio" id="clarite-3" name="clarite" value="3" /><label for="clarite-3" title="Satisfaisant (3/5)"></label>
+                <input type="radio" id="clarite-2" name="clarite" value="2" /><label for="clarite-2" title="Moyen (2/5)"></label>
+                <input type="radio" id="clarite-1" name="clarite" value="1" /><label for="clarite-1" title="Insuffisant (1/5)"></label>
+            </div></div>
+
+            <div class="rating-group"><label>2. Rythme de la séance <span class="required-text">*</span></label><div class="rating">
+                <input type="radio" id="rythme-5" name="rythme" value="5" required /><label for="rythme-5" title="Parfaitement adapté (5/5)"></label>
+                <input type="radio" id="rythme-4" name="rythme" value="4" /><label for="rythme-4" title="Très bon (4/5)"></label>
+                <input type="radio" id="rythme-3" name="rythme" value="3" /><label for="rythme-3" title="Acceptable (3/5)"></label>
+                <input type="radio" id="rythme-2" name="rythme" value="2" /><label for="rythme-2" title="Trop lent/rapide (2/5)"></label>
+                <input type="radio" id="rythme-1" name="rythme" value="1" /><label for="rythme-1" title="Inadapté (1/5)"></label>
+            </div></div>
+
+            <div class="rating-group"><label>3. Qualité globale du formateur <span class="required-text">*</span></label><div class="rating">
+                <input type="radio" id="formateur-5" name="qualite_formateur" value="5" required /><label for="formateur-5" title="Excellent (5/5)"></label>
+                <input type="radio" id="formateur-4" name="qualite_formateur" value="4" /><label for="formateur-4" title="Très bien (4/5)"></label>
+                <input type="radio" id="formateur-3" name="qualite_formateur" value="3" /><label for="formateur-3" title="Satisfaisant (3/5)"></label>
+                <input type="radio" id="formateur-2" name="qualite_formateur" value="2" /><label for="formateur-2" title="Moyen (2/5)"></label>
+                <input type="radio" id="formateur-1" name="qualite_formateur" value="1" /><label for="formateur-1" title="Insuffisant (1/5)"></label>
+            </div></div>
+
+            <div class="rating-group"><label>4. Qualité du support pédagogique <span class="required-text">*</span></label><div class="rating">
+                <input type="radio" id="support-5" name="qualite_support" value="5" required /><label for="support-5" title="Excellent (5/5)"></label>
+                <input type="radio" id="support-4" name="qualite_support" value="4" /><label for="support-4" title="Très bien (4/5)"></label>
+                <input type="radio" id="support-3" name="qualite_support" value="3" /><label for="support-3" title="Satisfaisant (3/5)"></label>
+                <input type="radio" id="support-2" name="qualite_support" value="2" /><label for="support-2" title="Moyen (2/5)"></label>
+                <input type="radio" id="support-1" name="qualite_support" value="1" /><label for="support-1" title="Insuffisant (1/5)"></label>
+            </div></div>
+
+            <section class="commentaire-section">
+                <label for="commentaire">Commentaire Libre (Optionnel)</label>
+                <textarea id="commentaire" name="commentaire" 
+                          placeholder="Vos suggestions ou remarques supplémentaires..."></textarea>
+            </section>
+
+            <button type="submit">Soumettre le Feedback</button>
+
+        </form>
+
+        <div id="response-message"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('feedback-form');
+            const responseMessage = document.getElementById('response-message');
+            const dateInput = document.getElementById('date_seance');
+            const classSelect = document.getElementById('class_id');
+            const moduleSelect = document.getElementById('module_nom');
+
+            // --- DONNÉES STATIQUES (SYNCHRONISÉES AVEC SQL V5.1) ---
+            const moduleData = [
+                // CLASSE 1 (Bachelor 3)
+                { id: 1, name: 'MOBILE IOS', classId: 1 }, { id: 2, name: 'MOBILE ANDROID', classId: 1 }, 
+                { id: 3, name: 'JAVA', classId: 1 }, { id: 4, name: 'Exploitation BDD', classId: 1 }, 
+                { id: 5, name: 'Anglais', classId: 1 }, 
+                { id: 6, name: 'Cadre légal (droit numérique, RGPD, CNIL, propriété intellectuelle)', classId: 1 }, 
+                { id: 7, name: 'HTML / CSS / JS', classId: 1 }, { id: 8, name: 'Mise en situation DEV', classId: 1 }, 
+                { id: 9, name: 'BACKEND', classId: 1 }, 
+                { id: 10, name: 'Gestion des versions de développement', classId: 1 }, 
+                { id: 11, name: 'Windows Serveur', classId: 1 }, { id: 12, name: 'Azure', classId: 1 }, 
+                { id: 13, name: 'Administration Linux', classId: 1 }, { id: 14, name: 'Virtualisation', classId: 1 }, 
+                { id: 15, name: 'DEVOPS', classId: 1 }, { id: 16, name: 'Méthode Agile - Renforcement', classId: 1 }, 
+                { id: 17, name: 'Prise de parole en public', classId: 1 }, 
+                { id: 18, name: 'Communication en situation conflictuelle', classId: 1 }, 
+                { id: 19, name: 'Méthodes et bonnes pratiques : méthode SCRUM', classId: 1 }, 
+                { id: 20, name: 'Rédaction du DAT', classId: 1 }, { id: 21, name: 'Office 365', classId: 1 }, 
+                { id: 22, name: 'Firewall', classId: 1 }, { id: 23, name: 'Hacking', classId: 1 }, 
+                { id: 24, name: 'Cloud', classId: 1 }, { id: 25, name: 'AWS', classId: 1 }, 
+                { id: 26, name: 'Business Intelligence', classId: 1 }, { id: 27, name: 'Big Data Cloud', classId: 1 }, 
+                { id: 28, name: 'Mise en situation DATA', classId: 1 }, { id: 29, name: 'Ingénierie des données', classId: 1 }, 
+                { id: 30, name: 'Administration entrepôt données', classId: 1 }, { id: 31, name: 'Algorithme IA', classId: 1 }, 
+                { id: 32, name: 'Maths Big Data', classId: 1 }, { id: 33, name: 'DATA VIZ', classId: 1 }, 
+                { id: 34, name: 'Création d’une IA', classId: 1 }, { id: 35, name: 'C#', classId: 1 }, 
+                { id: 36, name: 'Gestion de projet - avancé', classId: 1 }, { id: 37, name: 'Connaissance de l entreprise', classId: 1 }, 
+                { id: 38, name: 'Réseaux : notions globales et transverses', classId: 1 },
+
+                // CLASSE 2 (Master 1)
+                { id: 39, name: 'Advanced Cryptography & PKI', classId: 2 }, { id: 40, name: 'Advanced React / Next.js', classId: 2 }, 
+                { id: 41, name: 'Advanced Routing & IPv6 (OSPF, BGP, MPLS)', classId: 2 }, 
+                { id: 42, name: 'Agile Project Management & Scrum', classId: 2 }, 
+                { id: 43, name: 'Alt-stack (Spring / .NET)', classId: 2 }, { id: 44, name: 'Cloud Data Storage', classId: 2 }, 
+                { id: 45, name: 'Cloud Fundamentals & IAM', classId: 2 }, { id: 46, name: 'Data Model (Dim. / Vault)', classId: 2 }, 
+                { id: 47, name: 'DataOps & Git workflow', classId: 2 }, { id: 48, name: 'DevOps culture & CI / CD basics', classId: 2 }, 
+                { id: 49, name: 'DevSecOps & Supply-chain Security', classId: 2 }, { id: 50, name: 'Digital Law & GDPR', classId: 2 }, 
+                { id: 51, name: 'Enterprise Switching & VLAN Design', classId: 2 }, { id: 52, name: 'ETL / ELT (dbt, Talend)', classId: 2 }, 
+                { id: 53, name: 'Fil-rouge 1A (projet commun)', classId: 2 }, { id: 54, name: 'Fil-rouge Pipeline Data Eng.', classId: 2 }, 
+                { id: 55, name: 'GraphQL & API Gateway', classId: 2 }, { id: 56, name: 'GRC (ISO 27001, NIS2)', classId: 2 }, 
+                { id: 57, name: 'Green IT & Numérique Responsable', classId: 2 }, { id: 58, name: 'Identity & CASB multi-cloud', classId: 2 }, 
+                { id: 59, name: 'Kafka basics', classId: 2 }, { id: 60, name: 'Malware Analysis & Forensics', classId: 2 }, 
+                { id: 61, name: 'Micro-services & Docker', classId: 2 }, { id: 62, name: 'Modélisation : BPMN / UML', classId: 2 }, 
+                { id: 63, name: 'Node.js / Express APIs', classId: 2 }, { id: 64, name: 'NoSQL (Mongo / Cassandra)', classId: 2 }, 
+                { id: 65, name: 'Observability & Monitoring', classId: 2 }, { id: 66, name: 'OT / ICS Security', classId: 2 }, 
+                { id: 67, name: 'Purple Team / IR Advanced', classId: 2 }, { id: 68, name: 'Python for Data Eng.', classId: 2 }, 
+                { id: 69, name: 'QA & Tests Data', classId: 2 }, { id: 70, name: 'Red Team / Offensive Security', classId: 2 }, 
+                { id: 71, name: 'SDN & Network Virtualisation (VXLAN / EVPN)', classId: 2 }, 
+                { id: 72, name: 'Secure Coding basics', classId: 2 }, { id: 73, name: 'Security Automation (SOAR)', classId: 2 }, 
+                { id: 74, name: 'SOC Operations (Splunk / Elastic)', classId: 2 }, { id: 75, name: 'Soft-skills & Leadership', classId: 2 }, 
+                { id: 76, name: 'Spark Fundamentals', classId: 2 }, { id: 77, name: 'SQL avancé', classId: 2 }, 
+                { id: 78, name: 'Testing & Quality Engineering', classId: 2 }, 
+                { id: 79, name: 'Threat Hunting & Detection Eng.', classId: 2 }, { id: 80, name: 'Zero-Trust Architecture', classId: 2 },
+
+                // CLASSE 3 (Master 2) - NOMS AJUSTÉS POUR L'UNICITÉ EN BDD (SQL V5.1)
+                { id: 81, name: 'Advanced DevOps : GitOps pipelines', classId: 3 }, 
+                { id: 82, name: 'Architecture SI & IaC (Terraform)', classId: 3 }, 
+                { id: 83, name: 'Backend Micro-services (Spring / .NET)', classId: 3 }, 
+                { id: 84, name: 'Business & Tech Ethics', classId: 3 }, 
+                { id: 85, name: 'Cloud DW (Snowflake / BigQuery)', classId: 3 }, 
+                { id: 86, name: 'Cloud-Multi sec (AWS / GCP)', classId: 3 }, 
+                { id: 87, name: 'Cost & Perf Optimisation Cloud', classId: 3 }, 
+                { id: 88, name: 'Data Governance & Lineage', classId: 3 }, 
+                { id: 89, name: 'Data Quality avancée', classId: 3 }, 
+                { id: 90, name: 'Data Security / DLP', classId: 3 }, 
+                { id: 91, name: 'Event-driven Architecture (Kafka / Flink)', classId: 3 }, 
+                { id: 92, name: 'Fil-rouge 2A (projet commun)', classId: 3 }, 
+                { id: 93, name: 'Front-end Performance & SSR', classId: 3 }, 
+                { id: 94, name: 'GitOps & IaC avancé', classId: 3 }, 
+                { id: 95, name: 'Haute disponibilité / PCA / PRA', classId: 3 }, 
+                { id: 96, name: 'Kubernetes & Helm', classId: 3 },
+                // NOMS CORRIGÉS pour M2
+                { id: 97, name: 'Advanced Cryptography & PKI (M2)', classId: 3 }, 
+                { id: 98, name: 'DevSecOps & Supply-chain Security (M2)', classId: 3 }, 
+                { id: 99, name: 'GRC (ISO 27001, NIS2) (M2)', classId: 3 },
+                { id: 100, name: 'Identity & CASB multi-cloud (M2)', classId: 3 },
+            ];
+
+            const classOptions = [
+                { id: 1, name: "Bachelor 3" },
+                { id: 2, name: "Master 1" },
+                { id: 3, name: "Master 2" }
+            ];
+
+            // 1. Initialisation : Remplissage de la liste des classes
+            classOptions.forEach(classItem => {
+                const option = document.createElement('option');
+                option.value = classItem.id; 
+                option.textContent = classItem.name;
+                classSelect.appendChild(option);
+            });
+
+
+            // 2. Logique de Filtrage Cascading
+            classSelect.addEventListener('change', function() {
+                const selectedClassId = parseInt(this.value);
+                
+                moduleSelect.innerHTML = '';
+                moduleSelect.disabled = true;
+
+                const defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.textContent = '-- Sélectionnez un module --';
+                moduleSelect.appendChild(defaultOption);
+
+                if (selectedClassId) {
+                    const filteredModules = moduleData.filter(module => module.classId === selectedClassId);
+
+                    filteredModules.forEach(module => {
+                        const option = document.createElement('option');
+                        option.value = module.name; // Le NOM est envoyé au PHP
+                        option.textContent = module.name;
+                        moduleSelect.appendChild(option);
+                    });
+
+                    moduleSelect.disabled = filteredModules.length === 0;
+                    if (filteredModules.length === 0) {
+                        moduleSelect.options[0].textContent = '-- Aucun module trouvé pour cette classe --';
+                    }
+                }
+            });
+
+
+            // 3. Contrainte Temporelle (Date MAX)
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            let mm = today.getMonth() + 1;
+            let dd = today.getDate();
+
+            if (mm < 10) mm = '0' + mm;
+            if (dd < 10) dd = '0' + dd;
+
+            const formattedToday = yyyy + '-' + mm + '-' + dd;
+            dateInput.setAttribute('max', formattedToday);
+
+
+            // 4. Soumission AJAX 
+            form.addEventListener('submit', function(e) {
+                e.preventDefault(); 
+
+                const formData = new FormData(form);
+                
+                fetch(form.action, {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.text())
+                .then(text => {
+                    responseMessage.style.display = 'block';
+                    
+                    if (text.startsWith('SUCCESS:')) {
+                        responseMessage.className = 'success';
+                        responseMessage.textContent = '✅ Succès ! ' + text.substring(8);
+                        form.reset(); 
+                    } else if (text.startsWith('Erreur:')) {
+                        responseMessage.className = 'error';
+                        responseMessage.textContent = '❌ ' + text;
+                    } else {
+                        responseMessage.className = 'error';
+                        responseMessage.textContent = '❌ Une erreur inattendue est survenue. Détails : ' + text;
+                    }
+                    
+                    responseMessage.scrollIntoView({ behavior: 'smooth' });
+                })
+                .catch(error => {
+                    responseMessage.style.display = 'block';
+                    responseMessage.className = 'error';
+                    responseMessage.textContent = '❌ Erreur de connexion au serveur : ' + error.message;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

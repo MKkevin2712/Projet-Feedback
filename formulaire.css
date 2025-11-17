@@ -1,0 +1,100 @@
+/* Styles généraux pour le formulaire */
+body { 
+    font-family: Arial, sans-serif; 
+    margin: 20px; 
+    background-color: #f4f4f4; 
+}
+.container { 
+    background-color: #fff; 
+    padding: 20px; 
+    border-radius: 8px; 
+    max-width: 650px; 
+    margin: auto; 
+    box-shadow: 0 0 15px rgba(0,0,0,0.1); 
+}
+fieldset { 
+    border: 1px solid #ccc; 
+    border-radius: 5px; 
+    margin-bottom: 20px; 
+    padding: 15px; 
+}
+legend { 
+    font-weight: bold; 
+    padding: 0 10px; 
+    color: #007bff; 
+}
+label { 
+    display: block; 
+    margin-top: 10px; 
+    font-weight: bold; 
+}
+input[type="text"], input[type="email"], select, textarea { 
+    width: 100%; 
+    padding: 10px; 
+    margin-top: 5px; 
+    box-sizing: border-box; 
+    border: 1px solid #ddd; 
+    border-radius: 4px; 
+}
+
+/* Styles pour le système de notation par étoiles interactif */
+.rating-group { 
+    margin: 15px 0; 
+}
+.stars { 
+    /* Met les étoiles dans le bon ordre pour le survol (de droite à gauche) */
+    display: flex; 
+    flex-direction: row-reverse; 
+    justify-content: flex-end; 
+}
+.stars > input { 
+    /* Cache les boutons radio réels */
+    display: none; 
+}
+.stars > label { 
+    /* Style de l'étoile */
+    font-size: 25px; 
+    color: #ddd; /* Couleur par défaut (vide) */
+    cursor: pointer; 
+    padding: 0 5px; 
+    transition: color 0.2s; 
+    display: inline-block; 
+    font-weight: normal; 
+}
+/* 1. Maintient les étoiles pleines à gauche de l'étoile sélectionnée */
+.stars > input:checked ~ label { 
+    color: gold; 
+} 
+/* 2. Remplissage au survol (interactivité) */
+.stars > label:hover,
+.stars > label:hover ~ label { 
+    color: orange; 
+}
+
+/* Style du bouton Soumettre */
+button { 
+    padding: 10px 20px; 
+    background-color: #007bff; 
+    color: white; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    margin-top: 15px; 
+    font-size: 16px; 
+}
+button:hover { 
+    background-color: #0056b3; 
+}
+
+/* Style pour le message de confirmation (Feedback) */
+.hidden { 
+    display: none; 
+}
+#confirmation { 
+    text-align: center; 
+    padding: 30px; 
+    background-color: #d4edda; 
+    color: #155724; 
+    border: 1px solid #c3e6cb; 
+    border-radius: 8px; 
+}
